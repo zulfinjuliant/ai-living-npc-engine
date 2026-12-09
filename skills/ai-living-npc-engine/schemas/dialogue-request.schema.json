@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-living-npc/dialogue-request.schema.json",
+  "title": "AI Living NPC Dialogue Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "session",
+    "npc_id",
+    "player_utterance",
+    "world_context"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "player_id",
+        "session_id",
+        "world_id",
+        "language"
+      ],
+      "properties": {
+        "player_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "session_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "world_id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Fallback locale and fixed response locale (BCP 47). In auto/player_preference mode, this is used only when detection or saved preference is unavailable. Supported defaults: id-ID, en, ko-KR, ja-JP, zh-CN.",
+          "enum": [
+            "id-ID",
+            "en",
+            "ko-KR",
+            "ja-JP",
+            "zh-CN"
+          ]
+        },
+        "language_mode": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "auto",
+            "player_preference"
+          ],
+          "default": "player_preference",
+          "description": "fixed always uses language; auto detects the dominant language of each utterance and falls back to language; player_preference honors preferred_language when set, otherwise detects the utterance and falls back to language."
+        },
+        "preferred_language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "id-ID",
+            "en",
+            "ko-KR",
+            "ja-JP",
+            "zh-CN",
+            null
+          ],
+          "description": "Saved player-selected conversation locale. Used by player_preference mode; an explicit in-game language switch may update it when conversational switching is enabled."
+        },
+        "allow_code_switching": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "npc_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "player_utterance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Player text or speech transcript in any supported locale. Keep original Unicode text; do not romanize or pre-translate before sending."
+    },
+    "world_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "captured_at",
+        "location_id",
+        "time_of_day",
+        "weather",
+        "active_quest_ids",
+        "recent_event_ids"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "location_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_of_day": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weather": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "active_quest_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30
+        },
+        "completed_quest_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100
+        },
+        "relevant_inventory_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50
+        },
+        "recent_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30
+        },
+        "relationship_score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "input_mode": {
+      "type": "string",
+      "enum": [
+        "text",
+        "speech_transcript"
+      ],
+      "default": "text"
+    }
+  }
+}

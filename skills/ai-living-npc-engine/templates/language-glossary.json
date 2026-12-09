@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "default_source_locale": "en",
+  "supported_locales": [
+    "id-ID",
+    "en",
+    "ko-KR",
+    "ja-JP",
+    "zh-CN"
+  ],
+  "terms": [
+    {
+      "term_id": "world.guild",
+      "canonical_name": "Adventurers Guild",
+      "localizations": {
+        "id-ID": "Guild Petualang",
+        "en": "Adventurers Guild",
+        "ko-KR": "모험가 길드",
+        "ja-JP": "冒険者ギルド",
+        "zh-CN": "冒险者公会"
+      },
+      "locked": true,
+      "notes": "Use consistently in UI, dialogue, quest text, and voice scripts."
+    },
+    {
+      "term_id": "region.whisperwood_basin",
+      "canonical_name": "Whisperwood Basin",
+      "localizations": {
+        "id-ID": "Cekungan Whisperwood",
+        "en": "Whisperwood Basin",
+        "ko-KR": "위스퍼우드 분지",
+        "ja-JP": "ウィスパーウッド盆地",
+        "zh-CN": "低语林盆地"
+      },
+      "locked": true,
+      "notes": "Sample Asterfall term. Replace or approve for the target game's world bible."
+    },
+    {
+      "term_id": "npc.mira_solenne",
+      "canonical_name": "Mira Solenne",
+      "localizations": {
+        "id-ID": "Mira Solenne",
+        "en": "Mira Solenne",
+        "ko-KR": "미라 솔렌",
+        "ja-JP": "ミラ・ソレン",
+        "zh-CN": "米拉·索伦"
+      },
+      "locked": true,
+      "notes": "Sample character name. Confirm official transliteration before release."
+    }
+  ]
+}

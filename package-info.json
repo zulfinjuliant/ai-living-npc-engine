@@ -1,0 +1,22 @@
+{
+  "name": "AI Living NPC Engine — Multi-Platform Agent Skill",
+  "version": "2.0.0",
+  "claude_code_plugin": true,
+  "skill_path": "skills/ai-living-npc-engine/SKILL.md",
+  "plugin_manifest": ".claude-plugin/plugin.json",
+  "languages": [
+    "id-ID",
+    "en",
+    "ko-KR",
+    "ja-JP",
+    "zh-CN"
+  ],
+  "runtime_required": true,
+  "supported_targets": [
+    "Claude Code Plugin",
+    "OpenAI Codex / Agent Skills",
+    "OpenAI Agents SDK (instruction bundle)",
+    "ChatGPT Projects (instruction bundle)",
+    "GitHub Copilot (repository instructions; optional skill-folder support)"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-living-npc/dialogue-response.schema.json",
+  "title": "AI Living NPC Dialogue Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "npc_id",
+    "dialogue_text",
+    "mood",
+    "action_proposals",
+    "memory_candidates",
+    "language"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1"
+    },
+    "request_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "npc_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "dialogue_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1800
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "happy",
+        "concerned",
+        "angry",
+        "curious",
+        "sad",
+        "relieved",
+        "amused"
+      ]
+    },
+    "gesture_hint": {
+      "type": "string",
+      "enum": [
+        "none",
+        "nod",
+        "wave",
+        "shrug",
+        "point",
+        "laugh",
+        "look_away"
+      ]
+    },
+    "action_proposals": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_type",
+          "target_id",
+          "reason"
+        ],
+        "properties": {
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "open_shop",
+              "offer_quest",
+              "start_bounded_emote"
+            ]
+          },
+          "target_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 240
+          }
+        }
+      }
+    },
+    "memory_candidates": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "content",
+          "source",
+          "confidence"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "preference",
+              "promise",
+              "shared_event",
+              "relationship_note"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "player_statement",
+              "verified_game_event"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Required resolved language metadata. Use response_locale for subtitles and as the locale target for any TTS request.",
+      "required": [
+        "detected_input_locale",
+        "response_locale",
+        "language_mode"
+      ],
+      "properties": {
+        "detected_input_locale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "id-ID",
+            "en",
+            "ko-KR",
+            "ja-JP",
+            "zh-CN",
+            null
+          ]
+        },
+        "response_locale": {
+          "type": "string",
+          "enum": [
+            "id-ID",
+            "en",
+            "ko-KR",
+            "ja-JP",
+            "zh-CN"
+          ]
+        },
+        "language_mode": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "auto",
+            "player_preference"
+          ]
+        },
+        "code_switched": {
+          "type": "boolean",
+          "default": false
+        },
+        "fallback_used": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "speech_locale": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "id-ID",
+        "en",
+        "ko-KR",
+        "ja-JP",
+        "zh-CN",
+        null
+      ],
+      "description": "Locale requested for TTS. Use null when text-only mode is active or voice output is not requested/available."
+    }
+  }
+}

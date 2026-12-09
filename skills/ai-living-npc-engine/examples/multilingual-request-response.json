@@ -1,0 +1,54 @@
+{
+  "request": {
+    "schema_version": "1.1",
+    "request_id": "req-demo-0001",
+    "session": {
+      "player_id": "player-demo",
+      "session_id": "session-demo",
+      "world_id": "asterfall-demo",
+      "language": "en",
+      "language_mode": "auto",
+      "preferred_language": null,
+      "allow_code_switching": false
+    },
+    "npc_id": "AST-NPC-001",
+    "player_utterance": "미라, 오늘 길드에 무슨 소식이 있어?",
+    "input_mode": "text",
+    "world_context": {
+      "snapshot_id": "snapshot-demo-01",
+      "captured_at": "2026-12-09T12:00:00Z",
+      "location_id": "lanterns_rest_guildhall",
+      "time_of_day": "evening",
+      "weather": "rainy",
+      "active_quest_ids": [
+        "AST-Q002"
+      ],
+      "completed_quest_ids": [
+        "AST-Q001"
+      ],
+      "relevant_inventory_ids": [],
+      "recent_event_ids": [
+        "EVT-MOSSBOUND-REPELLED"
+      ],
+      "relationship_score": 75
+    }
+  },
+  "response": {
+    "schema_version": "1.1",
+    "request_id": "req-demo-0001",
+    "npc_id": "AST-NPC-001",
+    "dialogue_text": "길드 게시판에 새 공지가 하나 올라왔어요. 아직 자세한 내용은 확인하지 못했으니 직접 읽어 보시는 게 좋겠어요.",
+    "mood": "happy",
+    "gesture_hint": "nod",
+    "action_proposals": [],
+    "memory_candidates": [],
+    "language": {
+      "detected_input_locale": "ko-KR",
+      "response_locale": "ko-KR",
+      "language_mode": "auto",
+      "code_switched": false,
+      "fallback_used": false
+    },
+    "speech_locale": "ko-KR"
+  }
+}
